@@ -7,4 +7,3 @@ jobs:
             - name: print name
               run: |
                   echo "My name is utsav"
-              
