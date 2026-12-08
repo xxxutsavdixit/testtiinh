@@ -1,1 +1,10 @@
-
+name: This is my test wokrflow
+on: push
+jobs:
+    job1:
+      runs-on: ubuntu-latest
+      steps:
+            - name: print name
+              run: |
+                  echo "My name is utsav"
+              
