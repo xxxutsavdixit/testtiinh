@@ -1,4 +1,4 @@
-name: This is my test wokrflow
+name: sinchan
 on: 
     push:
     workflow_dispatch:
