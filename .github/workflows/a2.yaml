@@ -1,0 +1,13 @@
+- name: "My Push Practice"
+  on:
+    push:
+      branches:
+        - dev
+        - feature/*
+  jobs:
+      test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Print teh event name
+              run: |
+                 echo "${{ github.event_name }}"
