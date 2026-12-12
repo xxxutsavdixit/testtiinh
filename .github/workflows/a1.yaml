@@ -1,5 +1,10 @@
 name: This is my test wokrflow
-on: push
+on: 
+    push:
+    workflow_dispatch:
+    schedule:
+      - cron: "*/5 * * * *"
+    pull_request:
 jobs:
     job1:
       runs-on: ubuntu-latest
