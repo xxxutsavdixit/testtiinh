@@ -1,10 +1,10 @@
-- name: "My Push Practice"
-  on:
+name: "My Push Practice"
+on:
     push:
       branches:
         - dev
         - feature/*
-  jobs:
+jobs:
       test:
         runs-on: ubuntu-latest
         steps:
