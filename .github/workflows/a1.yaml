@@ -1,5 +1,6 @@
 name: sinchan
-run-name: This is run by ${{ github.actor }}
+
+run-name: ${{ github.event_name }} | ${{ github.ref_name }} | By ${{ github.actor }}
 on: 
     push:
     workflow_dispatch:
