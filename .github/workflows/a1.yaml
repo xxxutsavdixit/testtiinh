@@ -1,7 +1,6 @@
 name: Reusable deploy workflow
 on:
-  branch_protection_rule:
-    types: [created, edited, deleted]
+  create:
 jobs:
   deploy:
     runs-on: ubuntu-latest
