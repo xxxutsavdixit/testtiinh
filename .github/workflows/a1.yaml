@@ -9,3 +9,7 @@ jobs:
     steps:
       - name: Deploy build to target
         run: echo "my namer"
+      - name: Show checkout reference
+        run: |
+            echo "GITHUB_REF: $GITHUB_REF"
+            echo "GITHUB_SHA: $GITHUB_SHA"
