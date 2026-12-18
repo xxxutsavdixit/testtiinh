@@ -1,22 +1,21 @@
-name: Application Deployment
-
-run-name: Deploy to ${{ inputs.environment }} | By ${{ github.actor }}
-
+name: Reusable deploy workflow
 on:
-  workflow_dispatch:
+  workflow_call:
     inputs:
-      environment:
-        description: Select deployment environment
+      build_id:
         required: true
-        type: choice
-        options:
-          - dev
-          - staging
-          - production
+        type: number
+      deploy_target:
+        required: true
+        type: string
+      perform_deploy:
+        required: true
+        type: boolean
+
 jobs:
-    job1:
-      runs-on: ubuntu-latest
-      steps:
-            - name: print name
-              run: |
-                  echo "My name is utsav"
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ inputs.perform_deploy }}
+    steps:
+      - name: Deploy build to target
+        run: echo "Deploying build:${{ inputs.build_id }} to target:${{ inputs.deploy_target }}"
