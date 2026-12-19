@@ -1,15 +1,16 @@
 name: Reusable deploy workflow
 on:
-  create:
+   workflow_dispatch:
+    inputs:
+      app-name:
+           description: "Please select the app name"
+           type: string
+           required: true
+           default: payment-service
+           
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-  
-    steps:
-      - name: Deploy build to target
-        run: echo "my namer"
-
-      - name: Show checkout reference
-        run: |
-          echo "GITHUB_REF: $GITHUB_REF"
-          echo "GITHUB_SHA: $GITHUB_SHA"
+   build:
+     runs-on:  ubuntu-latest
+     steps:
+           - name: utsav
+             run: "Application name is ${{inputs.app-name}}"
