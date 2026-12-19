@@ -13,4 +13,4 @@ jobs:
      runs-on:  ubuntu-latest
      steps:
            - name: utsav
-             run: "Application name is ${{inputs.app-name}}"
+             run: echo "Application name is ${{inputs.app-name}}"
