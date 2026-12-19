@@ -2,17 +2,19 @@ name: Reusable deploy workflow
 on:
    workflow_dispatch:
     inputs:
-      push-image:
+      environment:
            description: "Please select the app name"
-           type: boolean
-           required: true
-           default: false
+           type: choice
+           default: dev
+           options:
+                - dev
+                - prod
+                - stag
            
 jobs:
    docker:
      runs-on:  ubuntu-latest
      steps:
            - name: utsav
-             if:  ${{ inputs.push-image == true}}
              run: |
-                  echo "its true we can push the image"
+                  echo "you value is ${{inputs.environment}}"
