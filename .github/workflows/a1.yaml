@@ -14,3 +14,8 @@ jobs:
            - name: utsav
              run: |
                   echo "Selected number is ${{inputs.replica_count}}"
+
+           - name: Availibilty
+             if: $(( inputs.replica_count > 3 }}
+             run: |
+                echo "High availability deployment"
