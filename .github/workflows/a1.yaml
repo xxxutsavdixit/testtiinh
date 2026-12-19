@@ -2,23 +2,15 @@ name: Reusable deploy workflow
 on:
    workflow_dispatch:
     inputs:
-      environment:
-           description: "Please select the app name"
-           type: choice
-           options:
-                - dev
-                - prod
-                - stag
-           
+      replica_count:
+           description: "Please select the replica count"
+           required: true
+           type: number
+           default: 2
 jobs:
    deploy:
      runs-on:  ubuntu-latest
      steps:
            - name: utsav
-             if: ${{ inputs.environment == 'prod'}}
              run: |
-                  echo "Deploy to production"
-           - name: non-prod
-             if: ${{ inputs.environment != 'prod' }} 
-             run: |
-                  echo "Deploy to nonprod"
+                  echo "Selected number is ${{inputs.replica_count}}"
