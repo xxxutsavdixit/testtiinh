@@ -5,16 +5,20 @@ on:
       environment:
            description: "Please select the app name"
            type: choice
-           default: dev
            options:
                 - dev
                 - prod
                 - stag
            
 jobs:
-   docker:
+   deploy:
      runs-on:  ubuntu-latest
      steps:
            - name: utsav
+             if: ${{ inputs.environment == "prod"}}
              run: |
-                  echo "you value is ${{inputs.environment}}"
+                  echo "Deploy to production"
+           - name: non-prod
+             if: ${{ inputs.environment != "prod" }} 
+             run: |
+                  echo "Deploy to nonprod"
