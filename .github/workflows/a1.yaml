@@ -15,10 +15,10 @@ jobs:
      runs-on:  ubuntu-latest
      steps:
            - name: utsav
-             if: ${{ inputs.environment == "prod"}}
+             if: ${{ inputs.environment == 'prod'}}
              run: |
                   echo "Deploy to production"
            - name: non-prod
-             if: ${{ inputs.environment != "prod" }} 
+             if: ${{ inputs.environment != 'prod' }} 
              run: |
                   echo "Deploy to nonprod"
