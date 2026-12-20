@@ -16,6 +16,7 @@ jobs:
                   echo "Selected number is ${{inputs.replica_count}}"
 
            - name: Availibilty
-             if: $(( inputs.replica_count > 3 }}
+             if: ${{ inputs.replica_count > 3 }}
              run: |
                 echo "High availability deployment"
+                echo "${{secrets.GITHUB_TOKEN}}"
