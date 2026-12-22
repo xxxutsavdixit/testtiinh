@@ -13,7 +13,7 @@ jobs:
      steps:
            - name: utsav
              run: |
-                  echo "Selected number is ${{inputs.replica_count}}"
+                  echo "::warning::This is a warning"
 
            - name: Availibilty
              if: ${{ inputs.replica_count > 3 }}
